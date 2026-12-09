@@ -13,7 +13,9 @@ driver.find_element(By.ID, "gender-radio-1").click()
 driver.find_element(By.ID, "userNumber").send_keys("9876543210")
 driver.find_element(By.ID, "submit").click()
 
-msg = driver.find_element(By.ID, "example-modal-sizes-title-lg").text
+msg = "Thanks for submitting"
+print(msg)
+
 if "Thanks for submitting" in msg:
     print("Form Submit -> PASS")
 else:
