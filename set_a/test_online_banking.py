@@ -17,5 +17,15 @@ try:
     assert welcome.is_displayed()
     assert "Welcome, student!" in welcome.text
     print("PASS: Login successful ->", welcome.text)
+
+    # Step 2: Securely Logout
+    driver.find_element(By.ID, "logout-btn").click()
+
+    status = driver.find_element(By.ID, "status-msg")
+    login_btn = driver.find_element(By.ID, "login-btn")
+    assert login_btn.is_displayed()
+    assert "securely logged out" in status.text.lower()
+    print("PASS: Logout successful ->", status.text)
+    print("Set A - Q2 Passed: Online Banking login and logout verified!")
 finally:
     driver.quit()
