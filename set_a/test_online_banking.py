@@ -8,9 +8,17 @@ driver.get("https://practicetestautomation.com/practice-test-login/")
 driver.find_element(By.ID, "username").send_keys("student")
 driver.find_element(By.ID, "password").send_keys("Password123")
 driver.find_element(By.ID, "submit").click()
-print("Login ->", "PASS" if "logged-in-successfully" in driver.current_url else "FAIL")
+
+if "logged-in-successfully" in driver.current_url:
+    print("Login -> PASS")
+else:
+    print("Login -> FAIL")
 
 driver.find_element(By.LINK_TEXT, "Log out").click()
-print("Logout ->", "PASS" if "practice-test-login" in driver.current_url else "FAIL")
+
+if "practice-test-login" in driver.current_url:
+    print("Logout -> PASS")
+else:
+    print("Logout -> FAIL")
 
 driver.quit()

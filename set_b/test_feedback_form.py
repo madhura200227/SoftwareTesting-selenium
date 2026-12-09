@@ -15,6 +15,9 @@ btn = driver.find_element(By.ID, "submit")
 driver.execute_script("arguments[0].click();", btn)
 
 msg = driver.find_element(By.ID, "example-modal-sizes-title-lg").text
-print("Form Submit ->", "PASS" if "Thanks for submitting" in msg else "FAIL")
+if "Thanks for submitting" in msg:
+    print("Form Submit -> PASS")
+else:
+    print("Form Submit -> FAIL")
 
 driver.quit()

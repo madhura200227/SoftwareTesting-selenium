@@ -6,6 +6,9 @@ driver.get("data:text/html,<button>About</button><button>Courses</button><button
 
 for name in ["About", "Courses", "Admission", "Contact"]:
     btn = driver.find_element(By.XPATH, f"//button[text()='{name}']")
-    print(name, "->", "PASS" if btn.is_displayed() else "FAIL")
+    if btn.is_displayed():
+        print(name, "button -> PASS")
+    else:
+        print(name, "button -> FAIL")
 
 driver.quit()

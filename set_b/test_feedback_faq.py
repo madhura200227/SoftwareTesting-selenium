@@ -13,6 +13,10 @@ for link in driver.find_elements(By.CSS_SELECTOR, "a[href*='faq']"):
 
 time.sleep(2)
 body = driver.find_element(By.TAG_NAME, "body").text.lower()
-print("FAQ ->", "PASS" if "frequently asked questions" in body else "FAIL")
+
+if "frequently asked questions" in body:
+    print("FAQ -> PASS")
+else:
+    print("FAQ -> FAIL")
 
 driver.quit()

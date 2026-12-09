@@ -6,6 +6,10 @@ driver.get("data:text/html,<button id='borrow' onclick=\"msg.innerText='Book Bor
 
 driver.find_element(By.ID, "borrow").click()
 msg = driver.find_element(By.ID, "msg").text
-print("Borrow Book ->", "PASS" if "borrowed" in msg.lower() else "FAIL")
+
+if "borrowed" in msg.lower():
+    print("Borrow Book -> PASS")
+else:
+    print("Borrow Book -> FAIL")
 
 driver.quit()
