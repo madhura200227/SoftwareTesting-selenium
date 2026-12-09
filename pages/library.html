@@ -29,15 +29,27 @@
         <td>Software Testing</td>
         <td>Ron Patton</td>
         <td id="status-book-1">Available</td>
-        <td><button id="borrow-book-1" type="button">Borrow Book</button></td>
+        <td><button id="borrow-book-1" type="button" onclick="borrowBook(1, 'Software Testing')">Borrow Book</button></td>
       </tr>
       <tr>
         <td>Python Crash Course</td>
         <td>Eric Matthes</td>
         <td id="status-book-2">Available</td>
-        <td><button id="borrow-book-2" type="button">Borrow Book</button></td>
+        <td><button id="borrow-book-2" type="button" onclick="borrowBook(2, 'Python Crash Course')">Borrow Book</button></td>
       </tr>
     </tbody>
   </table>
+
+  <p id="borrow-msg" style="margin-top: 16px; font-weight: bold;"></p>
+
+  <script>
+    function borrowBook(id, title) {
+      document.getElementById("status-book-" + id).textContent = "Borrowed";
+      const btn = document.getElementById("borrow-book-" + id);
+      btn.disabled = true;
+      btn.textContent = "Borrowed";
+      document.getElementById("borrow-msg").textContent = "Book '" + title + "' borrowed successfully!";
+    }
+  </script>
 </body>
 </html>
