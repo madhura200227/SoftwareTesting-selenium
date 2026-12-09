@@ -13,8 +13,17 @@
   <h1>S. P. College Information System</h1>
   <p>Welcome to the College Information System Home Page.</p>
   <nav>
-    <button id="btn-about" type="button">About</button>
-    <button id="btn-courses" type="button">Courses</button>
+    <button id="btn-about" type="button" onclick="showInfo('About S. P. College')">About</button>
+    <button id="btn-courses" type="button" onclick="showInfo('B.Sc. Computer Science Courses')">Courses</button>
+    <button id="btn-admission" type="button" onclick="showInfo('Admissions open for 2026-27')">Admission</button>
+    <button id="btn-contact" type="button" onclick="showInfo('Contact: info@spcollege.edu')">Contact</button>
   </nav>
+  <p id="info" style="margin-top: 20px; font-weight: bold;"></p>
+
+  <script>
+    function showInfo(text) {
+      document.getElementById("info").textContent = text;
+    }
+  </script>
 </body>
 </html>
