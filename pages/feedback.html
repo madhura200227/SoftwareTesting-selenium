@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Online Feedback Portal</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; background: #f9f9fb; }
+    .box { max-width: 500px; padding: 20px; background: #fff; border: 1px solid #ddd; border-radius: 6px; margin-top: 20px; }
+    button { padding: 10px 16px; cursor: pointer; margin-right: 10px; }
+  </style>
+</head>
+<body>
+  <h1>Online Feedback Portal</h1>
+  <button id="view-faq-btn" type="button" onclick="showSection('faq')">View FAQ</button>
+
+  <div id="faq-section" class="box" style="display: none;">
+    <h2>Frequently Asked Questions</h2>
+    <ul>
+      <li><strong>Q: Who can submit feedback?</strong> A: All students and faculty members.</li>
+      <li><strong>Q: Is my feedback confidential?</strong> A: Yes, all responses are kept confidential.</li>
+    </ul>
+  </div>
+
+  <script>
+    function showSection(name) {
+      document.getElementById("faq-section").style.display = (name === "faq") ? "block" : "none";
+    }
+  </script>
+</body>
+</html>
