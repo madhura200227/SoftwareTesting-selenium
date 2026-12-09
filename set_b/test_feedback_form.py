@@ -9,13 +9,9 @@ driver.find_element(By.ID, "firstName").send_keys("Madhura")
 driver.find_element(By.ID, "lastName").send_keys("Lakade")
 driver.find_element(By.ID, "userEmail").send_keys("abc123@gmail.com")
 
-gender = driver.find_element(By.ID, "gender-radio-1")
-driver.execute_script("arguments[0].click();", gender)
-
+driver.find_element(By.ID, "gender-radio-1").click()
 driver.find_element(By.ID, "userNumber").send_keys("9876543210")
-
-btn = driver.find_element(By.ID, "submit")
-driver.execute_script("arguments[0].click();", btn)
+driver.find_element(By.ID, "submit").click()
 
 msg = driver.find_element(By.ID, "example-modal-sizes-title-lg").text
 if "Thanks for submitting" in msg:
