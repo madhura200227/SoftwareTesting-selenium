@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Library Management System</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; background: #f8fafc; }
+    table { border-collapse: collapse; width: 600px; background: #fff; }
+    th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+    th { background: #eef2f7; }
+    button { padding: 6px 12px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Library Management System</h1>
+  <p>Available Books Catalog:</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Book Title</th>
+        <th>Author</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Software Testing</td>
+        <td>Ron Patton</td>
+        <td id="status-book-1">Available</td>
+        <td><button id="borrow-book-1" type="button">Borrow Book</button></td>
+      </tr>
+      <tr>
+        <td>Python Crash Course</td>
+        <td>Eric Matthes</td>
+        <td id="status-book-2">Available</td>
+        <td><button id="borrow-book-2" type="button">Borrow Book</button></td>
+      </tr>
+    </tbody>
+  </table>
+</body>
+</html>
