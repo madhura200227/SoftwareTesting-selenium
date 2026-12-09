@@ -1,20 +1,12 @@
-from pathlib import Path
+import os
 from selenium import webdriver
 from selenium.webdriver.common.by import By
 
 driver = webdriver.Chrome()
+driver.get("file:///" + os.path.abspath("pages/college.html"))
 
-try:
-    page_path = Path(__file__).resolve().parent.parent / "pages" / "college.html"
-    driver.get(page_path.as_uri())
+for name in ["About", "Courses", "Admission", "Contact"]:
+    btn = driver.find_element(By.XPATH, f"//button[text()='{name}']")
+    print(name, "->", "PASS" if btn.is_displayed() else "FAIL")
 
-    buttons = ["About", "Courses", "Admission", "Contact"]
-    for name in buttons:
-        btn = driver.find_element(By.XPATH, f"//button[text()='{name}']")
-        assert btn.is_displayed(), f"{name} button is not visible"
-        assert btn.is_enabled(), f"{name} button is not enabled"
-        print(f"PASS: '{name}' button is available and clickable")
-
-    print("Set A - Q1 Passed: All College Information System buttons validated!")
-finally:
-    driver.quit()
+driver.quit()

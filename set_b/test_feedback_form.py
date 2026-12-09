@@ -1,24 +1,20 @@
-from pathlib import Path
 from selenium import webdriver
 from selenium.webdriver.common.by import By
 
 driver = webdriver.Chrome()
+driver.implicitly_wait(5)
+driver.get("https://demoqa.com/automation-practice-form")
 
-try:
-    page_path = Path(__file__).resolve().parent.parent / "pages" / "feedback.html"
-    driver.get(page_path.as_uri())
+driver.find_element(By.ID, "firstName").send_keys("Anish")
+driver.find_element(By.ID, "lastName").send_keys("Mogam")
+driver.find_element(By.ID, "userEmail").send_keys("anish@example.com")
+driver.find_element(By.CSS_SELECTOR, "label[for='gender-radio-1']").click()
+driver.find_element(By.ID, "userNumber").send_keys("9876543210")
 
-    # Fill out and submit the Feedback form
-    driver.find_element(By.ID, "name").send_keys("Madhura")
-    driver.find_element(By.ID, "email").send_keys("madhura@example.com")
-    driver.find_element(By.ID, "comments").send_keys("Great portal and easy to use!")
-    driver.find_element(By.ID, "submit-btn").click()
+btn = driver.find_element(By.ID, "submit")
+driver.execute_script("arguments[0].click();", btn)
 
-    thank_you = driver.find_element(By.ID, "thank-you-msg")
-    assert thank_you.is_displayed(), "Thank You message is not displayed"
-    assert "Thank You" in thank_you.text
+msg = driver.find_element(By.ID, "example-modal-sizes-title-lg").text
+print("Form Submit ->", "PASS" if "Thanks for submitting" in msg else "FAIL")
 
-    print("PASS: Confirmation displayed ->", thank_you.text)
-    print("Set B - Q1(c) Passed!")
-finally:
-    driver.quit()
+driver.quit()

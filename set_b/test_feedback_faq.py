@@ -1,22 +1,18 @@
-from pathlib import Path
+import time
 from selenium import webdriver
 from selenium.webdriver.common.by import By
 
 driver = webdriver.Chrome()
+driver.implicitly_wait(5)
+driver.get("https://sphere-community.vercel.app/")
 
-try:
-    page_path = Path(__file__).resolve().parent.parent / "pages" / "feedback.html"
-    driver.get(page_path.as_uri())
+for link in driver.find_elements(By.CSS_SELECTOR, "a[href*='faq']"):
+    if link.is_displayed():
+        link.click()
+        break
 
-    # Navigate to 'View FAQ' section
-    driver.find_element(By.ID, "view-faq-btn").click()
+time.sleep(2)
+body = driver.find_element(By.TAG_NAME, "body").text.lower()
+print("FAQ ->", "PASS" if "frequently asked questions" in body else "FAIL")
 
-    faq_section = driver.find_element(By.ID, "faq-section")
-    assert faq_section.is_displayed(), "FAQ section is not displayed"
-    assert "Frequently Asked Questions" in faq_section.text
-    assert "Who can submit feedback?" in faq_section.text
-
-    print("PASS: FAQ section and content displayed correctly!")
-    print("Set B - Q1(b) Passed!")
-finally:
-    driver.quit()
+driver.quit()

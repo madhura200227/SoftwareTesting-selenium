@@ -3,31 +3,27 @@
 T.Y.B.Sc. (CS), 2026-27 — Lab: Software Testing  
 Dept. of Computer Science, S. P. College, Pune
 
-Simple and easy Python Selenium WebDriver solutions for **Set A** and **Set B**, tested against clean local HTML pages.
+Simple and easy Python Selenium WebDriver solutions for **Set A** and **Set B**.
 
 ## Project Structure
 
-- `pages/` — Local HTML demo pages for each test case:
-  - `pages/college.html` — College Information System
-  - `pages/banking.html` — Online Banking Application
-  - `pages/feedback.html` — Online Feedback Portal
-  - `pages/library.html` — Library Management System
 - `set_a/` — Set A Selenium scripts:
-  - `set_a/test_college_system.py` — Validates availability of `About`, `Courses`, `Admission`, and `Contact` buttons.
-  - `set_a/test_online_banking.py` — Automates login (`student` / `bank123`) and secure logout.
+  - `set_a/test_college_system.py` — Checks `About`, `Courses`, `Admission`, and `Contact` buttons on `pages/college.html`.
+  - `set_a/test_online_banking.py` — Automates login and logout on `practicetestautomation.com`.
 - `set_b/` — Set B Selenium scripts:
-  - `set_b/test_feedback_faq.py` — Navigates to `View FAQ` and verifies FAQ content.
-  - `set_b/test_feedback_form.py` — Fills and submits the feedback form and confirms the `Thank You!` message.
-  - `set_b/test_library_borrow.py` — Validates borrowing a book in the Library Management System.
-- `run_all_tests.py` — Runs all 5 test scripts and prints a summary.
+  - `set_b/test_feedback_faq.py` — Opens `FAQ` on `sphere-community.vercel.app` and verifies FAQ text.
+  - `set_b/test_feedback_form.py` — Fills and submits the form on `demoqa.com` and checks confirmation message.
+  - `set_b/test_library_borrow.py` — Borrows a book on `pages/library.html` and checks borrowed status.
+- `pages/` — Simple local HTML pages (`college.html`, `banking.html`, `feedback.html`, `library.html`).
+- `run_all_tests.py` — Runs all 5 scripts and prints a summary.
 
 ## Setup & Run
 
-1. Install Selenium:
+1. Install Selenium (Chrome must be installed):
    ```bash
    pip install -r requirements.txt
    ```
-2. Run any test individually:
+2. Run any script from the project root:
    ```bash
    python set_a/test_college_system.py
    python set_a/test_online_banking.py
